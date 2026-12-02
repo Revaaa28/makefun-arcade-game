@@ -1,0 +1,154 @@
+/* NEON VAULT heads-up display: score top-centre with the combo beside it,
+   wave top-left, lives top-right, power-up chips under the bar. */
+#hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 10px 18px 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+#hud-left { width: 300px; }
+#hud-right { width: 300px; text-align: right; }
+#hud-centre { text-align: center; flex: 1; }
+
+#wave-label {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #ff2d95;
+  text-shadow: 0 0 12px rgba(255, 45, 149, 0.8);
+}
+
+#hostiles-label {
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  color: rgba(217, 246, 255, 0.75);
+  margin-top: 2px;
+}
+
+#bossbar { margin-top: 8px; width: 260px; }
+#bossbar-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #c77dff;
+}
+#bossbar-track {
+  height: 10px;
+  margin-top: 3px;
+  background: rgba(199, 125, 255, 0.18);
+  border: 1px solid #c77dff;
+}
+#bossbar-fill {
+  height: 100%;
+  width: 100%;
+  background: #c77dff;
+  box-shadow: 0 0 10px rgba(199, 125, 255, 0.9);
+}
+
+#score-label {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-shadow: 0 0 18px rgba(0, 229, 255, 0.85);
+}
+
+#combo-row {
+  margin-top: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+#combo-label {
+  font-size: 24px;
+  font-weight: 800;
+  color: #ffe74c;
+  text-shadow: 0 0 12px rgba(255, 231, 76, 0.8);
+}
+
+#chain-track {
+  display: inline-block;
+  width: 110px;
+  height: 9px;
+  background: rgba(255, 231, 76, 0.16);
+  border: 1px solid rgba(255, 231, 76, 0.65);
+}
+#chain-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: #ffe74c;
+}
+
+#chain-label {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: rgba(255, 231, 76, 0.8);
+}
+
+#lives-row { min-height: 26px; }
+
+.life-ship {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-left: 6px;
+  background: #00e5ff;
+  clip-path: polygon(50% 0, 100% 100%, 50% 78%, 0 100%);
+  filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.9));
+}
+
+#nextlife-label, #mute-label {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: rgba(217, 246, 255, 0.66);
+  margin-top: 3px;
+}
+
+#chips {
+  position: absolute;
+  top: 104px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.chip {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: rgba(4, 10, 20, 0.72);
+}
+.chip.shield { color: #4ce0ff; }
+.chip.slowmo { color: #ffe74c; }
+.chip.magnet { color: #ff7ad9; }
+
+#banner {
+  position: absolute;
+  top: 34%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 54px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: #ffffff;
+  text-shadow: 0 0 24px rgba(0, 229, 255, 0.9), 0 0 60px rgba(255, 45, 149, 0.6);
+  pointer-events: none;
+  z-index: 4;
+}

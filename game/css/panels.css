@@ -1,0 +1,100 @@
+/* NEON VAULT overlay panels: title, game over and pause, all sitting over a
+   dimmed view of the arena so the game stays visible behind them. */
+.panel {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 60px;
+  background: rgba(3, 6, 16, 0.66);
+}
+
+.panel h1 {
+  margin: 0 0 6px;
+  font-size: 76px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: #ffffff;
+  text-shadow: 0 0 22px rgba(0, 229, 255, 0.95), 0 0 70px rgba(255, 45, 149, 0.55);
+}
+
+.panel h1.gameover-title {
+  font-size: 58px;
+  text-shadow: 0 0 22px rgba(255, 45, 149, 0.95), 0 0 70px rgba(0, 229, 255, 0.5);
+}
+
+.panel h1.pause-title { font-size: 52px; }
+
+.pitch {
+  margin: 4px 0;
+  font-size: 19px;
+  color: #bfefff;
+  max-width: 640px;
+}
+
+.counts {
+  margin: 6px 0 2px;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  color: #ffe74c;
+}
+
+.panel-buttons {
+  display: flex;
+  gap: 14px;
+  margin: 16px 0 6px;
+}
+
+#howto {
+  max-width: 620px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: rgba(217, 246, 255, 0.88);
+}
+#howto p { margin: 6px 0; }
+
+.table-title {
+  margin: 14px 0 6px;
+  font-size: 15px;
+  letter-spacing: 0.26em;
+  color: #ff2d95;
+}
+
+.score-table {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 17px;
+  min-width: 340px;
+}
+
+.score-table li {
+  display: flex;
+  justify-content: space-between;
+  gap: 26px;
+  padding: 3px 10px;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.16);
+}
+
+.score-table li .st-score { font-weight: 800; color: #ffffff; }
+.score-table li .st-wave { color: rgba(217, 246, 255, 0.7); }
+.score-table li.new-entry {
+  background: rgba(255, 231, 76, 0.14);
+  border: 1px solid rgba(255, 231, 76, 0.65);
+  color: #ffe74c;
+}
+
+#ledger {
+  margin: 8px 0 2px;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 3px 30px;
+  font-size: 19px;
+  text-align: left;
+}
+#ledger dt { color: rgba(217, 246, 255, 0.72); letter-spacing: 0.08em; }
+#ledger dd { margin: 0; font-weight: 800; color: #ffffff; text-align: right; }

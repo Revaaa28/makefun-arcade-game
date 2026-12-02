@@ -1,0 +1,74 @@
+/* NEON VAULT base layout: a fixed 1280x800 stage, centred, canvas filling it,
+   every overlay positioned against the stage. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #04060e;
+  color: #d9f6ff;
+  font-family: "Segoe UI", "Trebuchet MS", Verdana, sans-serif;
+  min-height: 100vh;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+#stage {
+  position: relative;
+  width: min(1280px, 100%);
+  aspect-ratio: 1280 / 800;
+  background: #060a18;
+  border: 2px solid #123a4d;
+  box-shadow: 0 0 42px rgba(0, 229, 255, 0.22), 0 0 120px rgba(255, 0, 128, 0.10);
+  overflow: hidden;
+  user-select: none;
+}
+
+#game {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hidden { display: none !important; }
+
+button {
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #04121a;
+  background: #00e5ff;
+  border: 0;
+  border-radius: 4px;
+  padding: 10px 22px;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.45);
+}
+
+button:hover { background: #7df3ff; }
+
+button + button {
+  background: transparent;
+  color: #00e5ff;
+  border: 1px solid #00e5ff;
+  box-shadow: none;
+}
+
+#hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: rgba(160, 220, 240, 0.62);
+  pointer-events: none;
+}

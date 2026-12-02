@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEON VAULT — neon arena score attack</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/hud.css">
+<link rel="stylesheet" href="css/panels.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <div id="hud">
+    <div id="hud-left">
+      <div id="wave-label">WAVE 1</div>
+      <div id="hostiles-label">HOSTILES 0</div>
+      <div id="bossbar" class="hidden">
+        <div id="bossbar-label">VAULT WARDEN</div>
+        <div id="bossbar-track"><div id="bossbar-fill"></div></div>
+      </div>
+    </div>
+    <div id="hud-centre">
+      <div id="score-label">0</div>
+      <div id="combo-row">
+        <span id="combo-label">×1</span>
+        <span id="chain-track"><span id="chain-fill"></span></span>
+        <span id="chain-label">CHAIN 0/5</span>
+      </div>
+    </div>
+    <div id="hud-right">
+      <div id="lives-row"></div>
+      <div id="nextlife-label">NEXT LIFE 0 / 10,000</div>
+      <div id="mute-label">SOUND ON</div>
+    </div>
+    <div id="chips"></div>
+  </div>
+
+  <div id="banner" class="hidden"></div>
+
+  <div id="title-panel" class="panel">
+    <h1>NEON VAULT</h1>
+    <p class="pitch">Crack the vault. Strip its energy orbs, chain the combo, and outshoot the security swarm.</p>
+    <p class="counts">3 enemy types · 3 power-ups · boss every 5 waves · top-5 table</p>
+    <div class="panel-buttons">
+      <button id="start-btn" type="button">START THE HEIST</button>
+      <button id="howto-btn" type="button">HOW TO PLAY</button>
+    </div>
+    <div id="howto" class="hidden">
+      <p>Fly with WASD or the arrow keys. Aim with the mouse and hold click to fire — or hold Space and the ship auto-aims at the nearest drone.</p>
+      <p>Every orb you grab pays 10 × your combo multiplier. Chain 5 orbs without taking a hit to raise the multiplier (max ×8); one hit drops it back to ×1.</p>
+      <p>Sweepers chase, Spinners orbit and shoot, Stingers telegraph a dash. Every 5th wave the Vault Warden comes out. Near misses pay +25 × multiplier. Extra life every 10,000 points.</p>
+    </div>
+    <h2 class="table-title">TOP VAULT CRACKERS</h2>
+    <ol id="title-scores" class="score-table"></ol>
+  </div>
+
+  <div id="gameover-panel" class="panel hidden">
+    <h1 class="gameover-title">GAME OVER</h1>
+    <p class="pitch">The vault seals behind you. The ledger of the run:</p>
+    <dl id="ledger"></dl>
+    <h2 class="table-title">TOP VAULT CRACKERS</h2>
+    <ol id="final-scores" class="score-table"></ol>
+    <div class="panel-buttons">
+      <button id="restart-btn" type="button">RUN IT AGAIN</button>
+    </div>
+  </div>
+
+  <div id="pause-panel" class="panel hidden">
+    <h1 class="pause-title">PAUSED</h1>
+    <p class="pitch">The vault holds its breath.</p>
+    <div class="panel-buttons">
+      <button id="resume-btn" type="button">RESUME</button>
+    </div>
+  </div>
+
+  <div id="hint">WASD / arrows move · mouse aim, hold click to fire · Space auto-aim fire · P pause · M mute</div>
+</div>
+
+<script src="js/save.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/input.js"></script>
+<script src="js/progression.js"></script>
+<script src="js/feel.js"></script>
+<script src="js/pickups.js"></script>
+<script src="js/enemies.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/render.js"></script>
+<script src="js/staging.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
