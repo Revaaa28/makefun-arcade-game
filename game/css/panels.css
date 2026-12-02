@@ -13,6 +13,38 @@
   background: rgba(3, 6, 16, 0.66);
 }
 
+/* R3 (2 Dec): the title was the weakest frame — a flat dark veil dimmed the
+   attract-mode game to near-black in the centre, while the band leader
+   (LUMEN DRIFT, rank 1064) reads bright with a glowing centre anchor and one
+   big pink START. The title panel alone gets a lighter centre + vault-core
+   glow so the attract run shows through behind the title, instead of the
+   uniform 0.66 veil. Game-over / pause panels keep the flat veil. */
+#title-panel {
+  background:
+    radial-gradient(ellipse 620px 330px at 50% 44%, rgba(0, 229, 255, 0.20), rgba(0, 229, 255, 0) 72%),
+    radial-gradient(ellipse 1000px 600px at 50% 50%, rgba(6, 12, 30, 0.38), rgba(3, 6, 16, 0.82) 100%);
+}
+
+/* R3: one dominant CTA like the band leader's single pink START — the heist
+   button goes pink, larger and harder to miss; HOW TO PLAY stays ghost. */
+#start-btn {
+  background: #ff2d95;
+  color: #ffffff;
+  font-size: 18px;
+  padding: 14px 34px;
+  box-shadow: 0 0 22px rgba(255, 45, 149, 0.65), 0 0 60px rgba(255, 45, 149, 0.25);
+}
+#start-btn:hover { background: #ff5daa; }
+
+/* R3: one-line stakes under the counts, mirroring the band leader's pink
+   warning line. A rule, not a figure: a hit drops the combo to x1. */
+.stakes {
+  margin: 6px 0 2px;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  color: #ff7ad9;
+}
+
 .panel h1 {
   margin: 0 0 6px;
   font-size: 76px;
